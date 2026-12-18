@@ -1,0 +1,6 @@
+Problem: KDP authors launching books miss critical marketing steps (e.g., forgetting to schedule BookBub promo 30 days pre-launch, missing KDP Select enrollment window, neglecting ARC distribution timeline) because they rely on memory or scattered spreadsheets
+Who: Self-published authors on Amazon KDP who handle their own promotion, typically publishing 1-4 books/year, tech-comfortable enough to run a CLI but not marketing professionals
+Today: They cobble together Notion templates, Trello boards, or generic launch checklists that lack KDP-specific timing (e.g., "run ads" without knowing KDP Select free-day mechanics) and pay $500-2000 for marketing coaches to fill gaps
+Alternatives: 1) Kindlepreneur's Book Launch Checklist (PDF) - static, no AI copy generation, no JSON/Markdown output for automation; 2) PublishDrive's Marketing Calendar (web) - requires account, no local-first/offline use, no customizable AI endpoint
+Why this wins: Local-first CLI with zero API keys (uses Ollama default), outputs machine-readable Markdown/JSON for CI/CD integration, KDP-specific timeline with AI-generated ad copy variants per platform (Amazon, Facebook, BookBub), fully configurable LLM endpoint
+VERDICT: BUILD

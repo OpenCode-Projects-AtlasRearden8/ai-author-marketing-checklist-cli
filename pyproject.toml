@@ -1,0 +1,55 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "kdp-marketing"
+version = "0.1.0"
+description = "KDP Author Marketing Checklist CLI - local-first marketing tools for self-published authors"
+readme = "README.md"
+license = {file = "LICENSE"}
+authors = [
+    {name = "Asdale Dynamics, LLC", email = "dylan@asdale-dynamics.com"}
+]
+keywords = ["kdp", "kindle", "marketing", "checklist", "author", "self-publishing", "cli", "llm", "ollama"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: End Users/Desktop",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Office/Business",
+    "Topic :: Utilities",
+]
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.4",
+    "pytest-cov>=4.1",
+    "ruff>=0.1",
+]
+
+[project.scripts]
+kdp-marketing = "kdp_marketing.cli:main"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+addopts = "-v --cov=kdp_marketing --cov-report=term-missing"
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W", "UP", "B", "C4", "T20"]
+ignore = ["T201"]  # Allow print statements in CLI
+
+[tool.setuptools.packages.find]
+where = ["."]
