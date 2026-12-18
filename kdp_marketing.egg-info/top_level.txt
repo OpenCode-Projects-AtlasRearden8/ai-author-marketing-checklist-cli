@@ -1,0 +1,3 @@
+kdp_marketing
+tests
+venv
