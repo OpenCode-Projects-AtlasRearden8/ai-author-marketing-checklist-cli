@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 from dataclasses import dataclass, field
-from datetime import datetime, timedelta
 from typing import List, Dict, Any
 
 
@@ -154,6 +153,7 @@ PROMO_CHECKLIST = Checklist(
             id="PC003",
             title="Social media announcement sequence",
             description="3-2-1 countdown: launch day post, then weekly posts for 4 weeks.",
+            deadline_days=30,
         ),
         ChecklistItem(
             id="PC004",

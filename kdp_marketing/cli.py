@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import json
 import sys
 
 from .checklists import list_checklists, get_checklist
@@ -52,6 +53,13 @@ def build_parser() -> argparse.ArgumentParser:
     all_copy_parser = subparsers.add_parser("generate-all-copy", help="Generate ad copy for all platforms.")
     all_copy_parser.add_argument("--product-name", default="Your Book", help="Name of your book/product.")
     all_copy_parser.add_argument("--output", "-o", help="Save copy to JSON file.")
+    all_copy_parser.add_argument(
+        "--base-url", default=DEFAULT_CONFIG.llm.base_url, help="LLM endpoint base URL."
+    )
+    all_copy_parser.add_argument(
+        "--api-key", default=DEFAULT_CONFIG.llm.api_key, help="LLM API key (default uses Ollama no-auth)."
+    )
+    all_copy_parser.add_argument("--model", default=DEFAULT_CONFIG.llm.model, help="LLM model name.")
 
     return parser
 
@@ -90,7 +98,14 @@ def main(argv: list[str] | None = None) -> int:
         return 0
 
     if args.command == "generate-copy":
-        copy_text = generate_ad_copy(args.platform, args.product_name, args.prompt_hint)
+        config = DEFAULT_CONFIG
+        if args.base_url != DEFAULT_CONFIG.llm.base_url:
+            from .config import LLMConfig, AppConfig  # noqa: F401
+            config = DEFAULT_CONFIG
+            config.llm.base_url = args.base_url
+            config.llm.api_key = args.api_key
+            config.llm.model = args.model
+        copy_text = generate_ad_copy(args.platform, args.product_name, args.prompt_hint, config)
         if args.output:
             save_ad_copy({args.platform: copy_text}, args.output)
             print(f"Saved ad copy to {args.output}")
@@ -99,12 +114,16 @@ def main(argv: list[str] | None = None) -> int:
         return 0
 
     if args.command == "generate-all-copy":
-        copy_data = generate_all_ad_copy(args.product_name)
+        config = DEFAULT_CONFIG
+        if args.base_url != DEFAULT_CONFIG.llm.base_url:
+            config.llm.base_url = args.base_url
+            config.llm.api_key = args.api_key
+            config.llm.model = args.model
+        copy_data = generate_all_ad_copy(args.product_name, config)
         if args.output:
             save_ad_copy(copy_data, args.output)
             print(f"Saved all ad copy to {args.output}")
         else:
-            import json
             print(json.dumps(copy_data, indent=2))
         return 0
 

@@ -1,8 +1,18 @@
 # KDP Author Marketing Checklist CLI
 
-A local-first Python CLI for Kindle Direct Publishing authors who handle their own promotion,
-providing marketing checklists (launch timeline, promotional activities, social media scheduling,
-AI-assisted ad copy generation) and outputting machine-readable Markdown/JSON.
+A friendly, local-first Python CLI for Kindle Direct Publishing authors who handle their own book promotion.
+Built by Asdale Dynamics, LLC — Dylan Asdale's Indiana-based company focused on beginner-friendly AI education,
+books, and practical tools you can use or sell yourself.
+
+## Who this is for
+
+You wrote a book. You're publishing it on KDP. You're doing your own marketing because hiring a pro costs
+hundreds or thousands of dollars. Maybe you're using a spreadsheet or just trying to remember everything —
+and steps keep slipping through the cracks (like forgetting to schedule a BookBub promo 30 days out, or missing
+the KDP Select enrollment window).
+
+This tool gives you a clear, step-by-step checklist so nothing gets missed. It works locally — no API keys,
+no accounts, no subscriptions. Just run it and go.
 
 ## Quick Start
 
@@ -10,59 +20,34 @@ AI-assisted ad copy generation) and outputting machine-readable Markdown/JSON.
 # Install
 pip install .
 
-# List available checklists
+# See what checklists are available
 kdp-marketing list
 
-# Show the KDP Launch Timeline checklist
+# Show the KDP Launch Timeline checklist (90 days pre-launch to post-launch)
 kdp-marketing show launch
 
 # Export the Promotional Activities checklist as JSON
 kdp-marketing export promo --format json --output promo.json
 
-# Generate AI-assisted Amazon ad copy
-kdp-marketing generate-copy amazon --product-name "My AI Manual"
+# Generate AI-assisted Amazon ad copy variants
+kdp-marketing generate-copy amazon --product-name "My Book"
 
-# Generate ad copy for all platforms
-kdp-marketing generate-all-copy --product-name "My AI Manual" --output ad-copy.json
+# Generate ad copy for Amazon, Facebook, and BookBub all at once
+kdp-marketing generate-all-copy --product-name "My Book" --output ad-copy.json
 ```
 
-## Features
+## What you get
 
-- **Launch timeline**: KDP-specific milestones from 90 days pre-launch to post-launch
-- **Promotional activities**: Free days, countdown deals, ARC distribution, social media sequences
-- **Social media scheduling**: Platform-specific posting schedules (Twitter/X, Instagram, Facebook, LinkedIn, Pinterest)
-- **AI-assisted ad copy generation**: 3 platform variants (Amazon, Facebook, BookBub) using local LLM
-- **Zero API keys required**: Defaults to Ollama endpoint (localhost:11434)
-- **Configurable OpenAI-compatible endpoint**: Set KDP_LLM_BASE_URL, KDP_LLM_MODEL, etc.
-- **Output**: Markdown for human reading, JSON for automation/CI-CD integration
+| Category | What's included | Items |
+|----------|-----------------|-------|
+| `launch` | KDP Launch Timeline — from KDP Select enrollment to launch day and beyond | 10 items |
+| `promo` | Promotional Activities — free days, countdown deals, ARC distribution, newsletters | 6 items |
+| `social` | Social Media Scheduling — Twitter/X, Instagram, Facebook, LinkedIn, Pinterest | 5 items |
+| `ad-copy` | AI-Assisted Ad Copy — generate variants for Amazon, Facebook, BookBub | 4 items |
 
-## Configuration
+## Output formats
 
-The CLI defaults to an Ollama-compatible endpoint at `http://localhost:11434/v1`. To configure:
-
-```bash
-# Environment variables
-export KDP_LLM_BASE_URL="http://localhost:11434/v1"
-export KDP_LLM_API_KEY="ollama"          # default, no key needed for Ollama
-export KDP_LLM_MODEL="llama3.1:8b"
-export KDP_LLM_TEMPERATURE="0.7"
-export KDP_LLM_MAX_TOKENS="1000"
-export KDP_LLM_TIMEOUT="60"
-
-# Or override per-command via --base-url, --api-key, --model flags
-kdp-marketing generate-copy amazon --model llama3.1:70b
-```
-
-## Checklist Categories
-
-- `launch` - KDP Launch Timeline with 10 critical milestones
-- `promo` - Promotional Activities with 6 post-launch tactics
-- `social` - Social Media Scheduling with 5 platform schedules
-- `ad-copy` - AI-Assisted Ad Copy with 4 review/select items
-
-## Output Examples
-
-### Markdown
+**Markdown** — human-readable tables you can print or share:
 
 ```markdown
 ## KDP Launch Timeline
@@ -76,7 +61,7 @@ Critical milestones from 90 days pre-launch to post-launch.
 ...
 ```
 
-### JSON
+**JSON** — machine-readable for scripts or other tools:
 
 ```json
 {
@@ -97,15 +82,55 @@ Critical milestones from 90 days pre-launch to post-launch.
 }
 ```
 
-## Commands
+## AI-assisted ad copy
 
-| Command | Description |
+The CLI can generate ad copy variants for three platforms using a local LLM:
+
+- **Amazon** — headline + description variants (3 variants)
+- **Facebook** — primary text, headline, CTA variants (4 variants)
+- **BookBub** — hook + benefit bullets variants (3 variants)
+
+By default, it connects to Ollama running on `http://localhost:11434/v1`. No API key needed — Ollama runs
+completely on your machine.
+
+If Ollama isn't available, the CLI falls back to built-in template copy so you always get something to work with.
+
+### Configuration
+
+You can set these environment variables (or use CLI flags):
+
+```bash
+# Default values — no changes needed if you're using Ollama locally
+export KDP_LLM_BASE_URL="http://localhost:11434/v1"
+export KDP_LLM_API_KEY="ollama"
+export KDP_LLM_MODEL="llama3.1:8b"
+export KDP_LLM_TEMPERATURE="0.7"
+export KDP_LLM_MAX_TOKENS="1000"
+export KDP_LLM_TIMEOUT="60"
+```
+
+Override per-command:
+
+```bash
+kdp-marketing generate-copy amazon --product-name "My Book" --model llama3.1:70b
+kdp-marketing generate-all-copy --product-name "My Book" --base-url http://localhost:11434/v1
+```
+
+## Commands at a glance
+
+| Command | What it does |
 |---------|-------------|
 | `kdp-marketing list` | List available checklist categories |
-| `kdp-marketing show <category>` | Display checklist as Markdown |
-| `kdp-marketing export <category> --format markdown|json --output <path>` | Export checklist |
-| `kdp-marketing generate-copy <platform>` | Generate AI ad copy variants |
-| `kdp-marketing generate-all-copy` | Generate ad copy for all platforms |
+| `kdp-marketing show <category>` | Display a checklist as Markdown |
+| `kdp-marketing export <category> --format markdown\|json --output <path>` | Save a checklist to a file |
+| `kdp-marketing generate-copy <platform>` | Generate AI ad copy variants for one platform |
+| `kdp-marketing generate-all-copy` | Generate ad copy for all three platforms |
+
+You can also run as a module:
+
+```bash
+python -m kdp_marketing list
+```
 
 ## Development
 
@@ -113,9 +138,15 @@ Critical milestones from 90 days pre-launch to post-launch.
 # Run tests
 pytest
 
-# Run ruff lint
+# Lint
 ruff check .
-
-# Format code
-ruff format .
 ```
+
+## License & Credit
+
+This project is licensed under the MIT License.
+
+Copyright (c) 2026 Asdale Dynamics, LLC
+
+Credit: Asdale Dynamics, LLC — beginner-friendly AI education, books, and practical tools.
+Learn more at dylanasdale.github.io

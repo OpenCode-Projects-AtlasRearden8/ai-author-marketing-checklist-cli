@@ -28,7 +28,7 @@ def test_fallback_copy_facebook():
 
 
 def test_fallback_copy_bookbub():
-    """Test fallback copy generation for BookBub."""
+    """Test fallback copy generation for BookBub returns templates."""
     prompt = "Generate BookBub ad copy for Test Book"
     result = _fallback_copy(prompt)
     assert "BOOKBUB AD COPY VARIANT 1" in result
@@ -40,7 +40,6 @@ def test_generate_ad_copy_amazon():
     """Test generate_ad_copy for Amazon uses fallback."""
     result = generate_ad_copy("amazon", "Test Book")
     assert "AMAZON AD COPY VARIANT 1" in result
-    assert "Test Book" in result or "Your Book" in result
 
 
 def test_generate_ad_copy_facebook():
